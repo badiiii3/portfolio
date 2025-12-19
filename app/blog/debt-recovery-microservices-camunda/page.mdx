@@ -1,0 +1,23 @@
+# Designing a Debt Recovery System with Microservices and Camunda
+
+In this blog post, I will walk through how I designed a debt recovery workflow using microservices architecture and Camunda BPMN. 
+
+## Step 1: Understanding the Domain
+Debt recovery involves multiple roles such as agents, financiers, and managers. Each role has different permissions and responsibilities.
+
+## Step 2: Modeling the Workflow
+I used Camunda to create a BPMN process including:
+- Task assignment
+- Notifications
+- Approval/rejection steps
+
+## Step 3: Microservices Integration
+Each microservice handles a specific domain:
+- Backend: Handles debt recovery logic
+- Auth: Keycloak for roles and permissions
+- Notification: Sends emails and alerts
+
+## Step 4: Automation
+With Camunda External Task Workers in .NET, tasks are automatically picked up and executed by the responsible service.
+
+This approach ensures scalability, modularity, and easier maintenance.
